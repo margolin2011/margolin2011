@@ -5,7 +5,7 @@ user = input("Enter a username: ")
 while True:
     command = input("type a command. type help to see commands lol: ")
     if command == "help":
-        print("~ list of commands ~\nhelp: displays this\nexit: exits\necho: says what you say\ncalculator: enters a calc\nwhoami: says who you are\nqeq: stands for quadratic equation. does quadratic equation stuff")
+        print("~ list of commands ~\nhelp: displays this\nexit: exits\necho: says what you say\ncalculator: enters a calc\nwhoami: says who you are\nqeq: stands for quadratic equation. does quadratic equation stuff\ntime: displays the time")
     elif command == "exit":
         print("Bye-bye!")
         break
