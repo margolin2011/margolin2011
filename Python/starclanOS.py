@@ -1,17 +1,11 @@
+from datetime import datetime
+time = datetime.now()
 print("welcome to starclanOS blud")
 user = input("Enter a username: ")
-password = input("Enter a password: ")
-while True:
-   login = input(f"Welcome, {user}! pls log in again, put ur password >>> ")
-   if login == password:
-       print("congrats mate welcome")
-       break
-   else:
-       print("WRONG PASSWORD HAHA")
 while True:
     command = input("type a command. type help to see commands lol: ")
     if command == "help":
-        print("~ list of commands ~\nhelp: displays this\nexit: exits\necho: says what you say\ncalculator: enters a calc\nwhoami: says who you are")
+        print("~ list of commands ~\nhelp: displays this\nexit: exits\necho: says what you say\ncalculator: enters a calc\nwhoami: says who you are\nqeq: stands for quadratic equation. does quadratic equation stuff. does weird shit when square root fo negatives idk how to fix")
     if command == "exit":
         print("Bye-bye!")
         break
@@ -37,3 +31,14 @@ while True:
               print(calcnum1 * calcnum2)
     if command == "whoami":
        print(user)
+    if command == "secret":
+       print("congrats bro. you found a secret")
+    if command == "qeq":
+       qeqa = float(input("enter value A: "))
+       qeqb = float(input("enter value B: "))
+       qeqc = float(input("enter value C: "))
+       qeqf1 = ((qeqb * -1) + (((qeqb ** 2) - (4 * qeqa * qeqc)) ** 0.5)) / (2 * qeqa)
+       qeqf2 = ((qeqb * -1) - (((qeqb ** 2) - (4 * qeqa * qeqc)) ** 0.5)) / (2 * qeqa)
+       print(f"Solution 1 (+): {qeqf1}\nSolution 2 (-): {qeqf2}")
+    if command == "time":
+        print(time)
