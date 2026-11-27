@@ -2,20 +2,25 @@ from datetime import datetime
 time = datetime.now()
 print("welcome to starclanOS blud")
 user = input("Enter a username: ")
+wd = "home"
 while True:
+    if wd == "home":
+        filesInDir = "folder"
+    elif wd == "folder":
+        filesInDir = "text file"
     command = input("type a command. type help to see commands lol: ")
     if command == "help":
-        print("~ list of commands ~\nhelp: displays this\nexit: exits\necho: says what you say\ncalculator: enters a calc\nwhoami: says who you are\nqeq: stands for quadratic equation. does quadratic equation stuff\ntime: displays the time")
+        print("~ list of commands ~\nhelp: displays this\nexit: exits\npwd: prints your current directory\ncd: change directory (does not work like in a normal OS, enter cd and THEN the directory)\nls: lists items in directory\npcf: prints contents of a file. works like the cd command\necho: says what you say (works like the cd command)\ncalc: enters a calculator\nwhoami: says who you are\nqeq: stands for quadratic equation. does quadratic equation stuff\ntime: tells the time\ninfofetch: like neofetch kinda")
     elif command == "exit":
         print("Bye-bye!")
         break
     elif command == "echo":
         echoinput = input("type something and i will repeat: ")
         print(echoinput)
-    elif command == "calculator":
+    elif command == "calc":
         while True:
-       # oh boy here we go :(
-          smoothOperator = input("input an operator or press q to quit: + - / *: ")
+          smoothOperator = input("input an operator or press q to quit: + - / * ^ : ")
+          # get it like the song teehee
           if smoothOperator == "q":
               print("okay bye ig")
               break
@@ -29,6 +34,10 @@ while True:
               print(calcnum1 / calcnum2)
           elif smoothOperator == "*":
               print(calcnum1 * calcnum2)
+          elif smoothOperator == "^":
+              print(calcnum1 ** calcnum2)
+          else:
+              print(f"{smoothOperator} is not a valid operator")
     elif command == "whoami":
        print(user)
     elif command == "secret":
@@ -42,5 +51,34 @@ while True:
        print(f"Solution 1 (+): {qeqf1}\nSolution 2 (-): {qeqf2}")
     elif command == "time":
         print(time)
+    elif command == "pwd":
+        print(wd)
+    elif command == "ls":
+        print(filesInDir)
+    elif command == "cd":
+        whereBro = input("which directory do you want to go buddy: ")
+        if whereBro == "folder":
+           wd = "folder"
+        elif whereBro == "home":
+           wd = "home"
+        else:
+            print("either that doesn't exist or is a file.")
+    elif command == "infofetch":
+        print("OS: starclanOS")
+        print("Kernel: there is none")
+        print("RAM: whatever you have in ur pc. device usage: (idk%)")
+        print("Storage: you tell me bro")
+        print(f"Time: {time}")
+        print("Local IP: probably 192.168.something.something")
+    elif command == "pcf":
+        whatFileBro = input("contents of what file bro: ")
+        if wd == "folder":
+            if whatFileBro == "text file":
+               print("hello i am text file")
+            else:
+               nofile = print(f"'{whatFileBro}' does not exist")
+               print(nofile)
+        else:
+            print(nofile)
     else:
         print(f"'{command}' is not a valid command teehee")
