@@ -3,11 +3,18 @@ time = datetime.now()
 print("welcome to starclanOS blud")
 user = input("Enter a username: ")
 wd = "home"
+totalDirs = ["home", "folder"]
+dirNumber = len(totalDirs)
 while True:
+    if dirNumber == 3:
+        if wd == "home":
+            filesInDir = ("folder", {totalDirs[2]})
     if wd == "home":
         filesInDir = "folder"
     elif wd == "folder":
         filesInDir = "text file"
+    elif wd == totalDirs[2]:
+        filesInDir = "test"
     command = input("type a command. type help to see commands lol: ")
     if command == "help":
         print("~ list of commands ~\nhelp: displays this\nexit: exits\npwd: prints your current directory\ncd: change directory (does not work like in a normal OS, enter cd and THEN the directory)\nls: lists items in directory\npcf: prints contents of a file. works like the cd command\necho: says what you say (works like the cd command)\ncalc: enters a calculator\nwhoami: says who you are\nqeq: stands for quadratic equation. does quadratic equation stuff\ntime: tells the time\ninfofetch: like neofetch kinda")
@@ -61,8 +68,10 @@ while True:
            wd = "folder"
         elif whereBro == "home":
            wd = "home"
+        elif whereBro ==  totalDirs[2]:
+            wd = totalDirs[2]
         else:
-            print("either that doesn't exist or is a file.")
+            print(f"either '{whereBro}' doesn't exist or is a file.")
     elif command == "infofetch":
         print("OS: starclanOS")
         print("Kernel: there is none")
@@ -76,9 +85,12 @@ while True:
             if whatFileBro == "text file":
                print("hello i am text file")
             else:
-               nofile = print(f"'{whatFileBro}' does not exist")
-               print(nofile)
-        else:
-            print(nofile)
+               print(f"'{whatFileBro}' does not exist or is a directory")
+        elif wd == totalDirs[2]:
+            if whatFileBro == "test":
+               print("this is an test meow")
+    elif command == "mkdir":
+        newDir = input("input the name of the folder you wanna make (it will appear in home only, sorry): ")
+        totalDirs.append(newDir)
     else:
         print(f"'{command}' is not a valid command teehee")
