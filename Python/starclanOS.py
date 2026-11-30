@@ -1,14 +1,15 @@
 from datetime import datetime
+import sys
+sys.set_int_max_str_digits(1000000000)
 time = datetime.now()
 print("welcome to starclanOS blud")
 user = input("Enter a username: ")
 wd = "home"
 totalDirs = ["home", "folder"]
-dirNumber = len(totalDirs)
 while True:
-    if dirNumber == 3:
+    if len(totalDirs) == 3:
         if wd == "home":
-            filesInDir = ("folder", {totalDirs[2]})
+            filesInDir = (f"folder, {totalDirs[2]}")
     if wd == "home":
         filesInDir = "folder"
     elif wd == "folder":
@@ -26,25 +27,10 @@ while True:
         print(echoinput)
     elif command == "calc":
         while True:
-          smoothOperator = input("input an operator or press q to quit: + - / * ^ : ")
-          # get it like the song teehee
-          if smoothOperator == "q":
-              print("okay bye ig")
-              break
-          calcnum1 = float(input("first number: "))
-          calcnum2 = float(input("second number: "))
-          if smoothOperator == "+":
-              print(calcnum1 + calcnum2)
-          elif smoothOperator == "-":
-              print(calcnum1 - calcnum2)
-          elif smoothOperator == "/":
-              print(calcnum1 / calcnum2)
-          elif smoothOperator == "*":
-              print(calcnum1 * calcnum2)
-          elif smoothOperator == "^":
-              print(calcnum1 ** calcnum2)
-          else:
-              print(f"{smoothOperator} is not a valid operator")
+          result = input("do a calculation. pls dont crash it. q to quit: ")
+          if result == "q":
+             break
+          print(eval(result))
     elif command == "whoami":
        print(user)
     elif command == "secret":
